@@ -1,3 +1,42 @@
+# Census Income Classification with FastAPI
+
+## Project Repository
+
+[GitHub Repository](https://github.com/JustAn0ther/Deploying-a-Scalable-ML-Pipeline-with-FastAPI)
+
+## Project Overview
+
+This project uses a Random Forest Classifier to predict whether
+an individual's annual income exceeds $50,000 based on Census
+Bureau data.
+
+The machine learning pipeline processes the data, trains the
+classifier, evaluates model performance and saves the trained
+model and categorical encoder. Model performance is also
+evaluated across eight categorical features.
+
+A FastAPI application provides endpoints for a welcome message
+and income classification predictions.
+
+## Model Performance
+
+| Metric | Score |
+|--------|-------|
+| Precision | 0.7932 |
+| Recall | 0.5918 |
+| F1 Score | 0.6779 |
+
+## Project Documentation
+
+- [Model Card](model_card.md)
+- [Data Slice Performance](slice_output.txt)
+- [Unit Test Results](screenshots/unit_test.png)
+- [Local API Results](screenshots/local_api.png)
+- [Continuous Integration](screenshots/continuous_integration.png)
+
+---
+
+
 Working in a command line environment is recommended for ease of use with git and dvc. If on Windows, WSL1 or 2 is recommended.
 
 # Environment Set up (pip or conda)
