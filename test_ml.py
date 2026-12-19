@@ -1,28 +1,32 @@
 import pytest
-# TODO: add necessary import
+from sklearn.ensemble import RandomForestClassifier
 
-# TODO: implement the first test. Change the function name and input as needed
-def test_one():
-    """
-    # add description for the first test
-    """
-    # Your code here
-    pass
+from ml.data import apply_label
+from ml.model import compute_model_metrics, inference, train_model
 
 
-# TODO: implement the second test. Change the function name and input as needed
-def test_two():
-    """
-    # add description for the second test
-    """
-    # Your code here
-    pass
+def test_apply_label():
+    """Check that both predictions map to the correct income labels."""
+    assert apply_label([0]) == "<=50K"
+    assert apply_label([1]) == ">50K"
 
 
-# TODO: implement the third test. Change the function name and input as needed
-def test_three():
-    """
-    # add description for the third test
-    """
-    # Your code here
-    pass
+def test_train_model():
+    """Check that the trained classifier can separate two groups."""
+    X_train = [[20], [22], [24], [50], [52], [54]]
+    y_train = [0, 0, 0, 1, 1, 1]
+
+    model = train_model(X_train, y_train)
+    assert isinstance(model, RandomForestClassifier)
+
+    predictions = inference(model, [[21], [53]])
+    assert predictions.tolist() == [0, 1]
+
+
+def test_compute_model_metrics():
+    """Check precision, recall and F1 against known results."""
+    actual = [1, 1, 1, 0, 0]
+    predicted = [1, 0, 0, 1, 0]
+
+    scores = compute_model_metrics(actual, predicted)
+    assert scores == pytest.approx((0.5, 1 / 3, 0.4))
